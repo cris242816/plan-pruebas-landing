@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Pruebas de Software - Sistema Biblioteca</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Estilos personalizados */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .portada-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .requirement-card, .func-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 100%;
+        }
+
+        .requirement-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .func-item {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .strategy-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .strategy-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .environment-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 100%;
+        }
+
+        .specs-list .spec-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+
+        .timeline-date {
+            background: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-right: 2rem;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            flex: 1;
+        }
+
+        .artifacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .artifact-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .artifact-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .tools-table {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tool-category {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tool-badge {
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            display: inline-block;
+        }
+
+        .risks-table {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .risk-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .risk-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .risk-level {
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: white;
+            margin-right: 1rem;
+            font-weight: bold;
+        }
+
+        .risk-level.high { background: #e74c3c; }
+        .risk-level.medium { background: #f39c12; }
+        .risk-level.low { background: #27ae60; }
+
+        .conclusion-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#portada">
+            <i class="fas fa-clipboard-check me-2"></i>
+            Plan de Pruebas
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#portada">Portada</a></li>
+                <li class="nav-item"><a class="nav-link" href="#introduccion">Introducción</a></li>
+                <li class="nav-item"><a class="nav-link" href="#requerimientos">Requerimientos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#funcionalidades">Funcionalidades</a></li>
+                <li class="nav-item"><a class="nav-link" href="#estrategia">Estrategia</a></li>
+                <li class="nav-item"><a class="nav-link" href="#entornos">Entornos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#metodologia">Metodología</a></li>
+                <li class="nav-item"><a class="nav-link" href="#artefactos">Artefactos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#herramientas">Herramientas</a></li>
+                <li class="nav-item"><a class="nav-link" href="#riesgos">Riesgos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#conclusiones">Conclusiones</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Portada -->
+<section id="portada" class="portada-section">
+    <div class="container">
+        <div class="portada-content text-center">
+            <h1 class="display-4 fw-bold">PLAN DE PRUEBAS DE SOFTWARE</h1>
+            <h2 class="display-6">Sistema de Gestión Bibliotecaria</h2>
+            <div class="portada-info mt-4">
+                <p><strong>Fecha:</strong> Octubre 2025</p>
+                <p><strong>Elaborado por:</strong> CRISTHIAN ANDRES AGUIRRE</p>
+                <p><strong>Proyecto:</strong> Biblioteca Digital Spring + React</p>
+            </div>
+            <div class="mt-4">
+                <button id="comenzarLectura" class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-book-open me-2"></i>Comenzar Lectura
+                </button>
+                <a href="#" class="btn btn-outline-light btn-lg" onclick="descargarPDF()">
+                    <i class="fas fa-download me-2"></i>Descargar PDF
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Introducción -->
+<section id="introduccion" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">1. Introducción</h2>
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="introduction-content">
+                    <p class="lead">Este documento presenta el plan de pruebas para el Sistema de Gestión Bibliotecaria desarrollado con Spring Boot en el backend y React en el frontend.</p>
+
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-bullseye me-2"></i>Objetivo</h5>
+                            <p class="card-text">Garantizar la calidad del software mediante la ejecución sistemática de pruebas que validen el cumplimiento de los requerimientos funcionales y no funcionales.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-expand-arrows-alt me-2"></i>Alcance</h5>
+                            <p class="card-text">El plan cubre todas las funcionalidades del sistema incluyendo gestión de libros, DVDs, revistas, y las operaciones CRUD asociadas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Requerimientos de Software -->
+<section id="requerimientos" class="section">
+    <div class="container">
+        <h2 class="section-title">2. Análisis de Requerimientos de Software</h2>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="requirement-card">
+                    <h4><i class="fas fa-cogs text-primary me-2"></i>Requerimientos Funcionales</h4>
+                    <ul class="requirement-list">
+                        <li>
+                            <strong>RF01:</strong> Gestión de Libros
+                            <span class="badge bg-success">Completado</span>
+                        </li>
+                        <li>
+                            <strong>RF02:</strong> Gestión de DVDs
+                            <span class="badge bg-success">Completado</span>
+                        </li>
+                        <li>
+                            <strong>RF03:</strong> Gestión de Revistas
+                            <span class="badge bg-success">Completado</span>
+                        </li>
+                        <li>
+                            <strong>RF04:</strong> Búsqueda Avanzada
+                            <span class="badge bg-warning">En Progreso</span>
+                        </li>
+                        <li>
+                            <strong>RF05:</strong> Control de Préstamos
+                            <span class="badge bg-secondary">Pendiente</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="requirement-card">
+                    <h4><i class="fas fa-chart-line text-info me-2"></i>Requerimientos No Funcionales</h4>
+                    <ul class="requirement-list">
+                        <li>
+                            <strong>RNF01:</strong> Interfaz Responsive
+                            <span class="badge bg-success">Completado</span>
+                        </li>
+                        <li>
+                            <strong>RNF02:</strong> Tiempo Respuesta < 2s
+                            <span class="badge bg-success">Completado</span>
+                        </li>
+                        <li>
+                            <strong>RNF03:</strong> Seguridad de Datos
+                            <span class="badge bg-warning">En Progreso</span>
+                        </li>
+                        <li>
+                            <strong>RNF04:</strong> Compatibilidad Navegadores
+                            <span class="badge bg-success">Completado</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Funcionalidades -->
+<section id="funcionalidades" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">3. Identificación de Funcionalidades</h2>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="func-card">
+                    <h4 class="func-title">Funcionalidades Existentes</h4>
+                    <div class="func-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>API REST para Libros (CRUD completo)</span>
+                    </div>
+                    <div class="func-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>API REST para DVDs (CRUD completo)</span>
+                    </div>
+                    <div class="func-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>API REST para Revistas (CRUD completo)</span>
+                    </div>
+                    <div class="func-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Frontend React con navegación</span>
+                    </div>
+                    <div class="func-item">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Validaciones de datos en backend</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="func-card">
+                    <h4 class="func-title">Funcionalidades Nuevas a Probar</h4>
+                    <div class="func-item">
+                        <i class="fas fa-play-circle text-primary me-2"></i>
+                        <span>Landing Page informativa</span>
+                    </div>
+                    <div class="func-item">
+                        <i class="fas fa-play-circle text-primary me-2"></i>
+                        <span>Sistema de reportes integrado</span>
+                    </div>
+                    <div class="func-item">
+                        <i class="fas fa-play-circle text-primary me-2"></i>
+                        <span>Módulo de autenticación de usuarios</span>
+                    </div>
+                    <div class="func-item">
+                        <i class="fas fa-play-circle text-primary me-2"></i>
+                        <span>Backup automático de datos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Estrategia y Criterios -->
+<section id="estrategia" class="section">
+    <div class="container">
+        <h2 class="section-title">4. Estrategia y Criterios para Pruebas</h2>
+
+        <div class="strategy-grid">
+            <div class="strategy-item">
+                <div class="strategy-icon">
+                    <i class="fas fa-vial"></i>
+                </div>
+                <h5>Pruebas Unitarias</h5>
+                <p>Validación de componentes individuales con JUnit y Jest</p>
+                <span class="badge bg-primary">Cobertura: 85%</span>
+            </div>
+
+            <div class="strategy-item">
+                <div class="strategy-icon">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <h5>Pruebas de Integración</h5>
+                <p>Verificación de comunicación entre módulos con Postman</p>
+                <span class="badge bg-success">API Testing</span>
+            </div>
+
+            <div class="strategy-item">
+                <div class="strategy-icon">
+                    <i class="fas fa-desktop"></i>
+                </div>
+                <h5>Pruebas de Sistema</h5>
+                <p>Validación de flujos completos de usuario</p>
+                <span class="badge bg-info">End-to-End</span>
+            </div>
+
+            <div class="strategy-item">
+                <div class="strategy-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h5>Pruebas de Aceptación</h5>
+                <p>Validación con stakeholders y usuarios finales</p>
+                <span class="badge bg-warning">UAT</span>
+            </div>
+        </div>
+
+        <div class="criteria-card mt-5">
+            <h4>Criterios de Aceptación</h4>
+            <ul>
+                <li>95% de cobertura de código en pruebas unitarias</li>
+                <li>0 bugs críticos en producción</li>
+                <li>Todas las funcionalidades implementadas según especificaciones</li>
+                <li>Documentación completa y actualizada</li>
+                <li>Performance: Tiempo de respuesta < 2 segundos</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Entornos de Trabajo -->
+<section id="entornos" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">5. Entornos de Trabajo Requeridos</h2>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="environment-card">
+                    <h4><i class="fas fa-server me-2"></i>Hardware</h4>
+                    <div class="specs-list">
+                        <div class="spec-item">
+                            <strong>Servidor de Desarrollo:</strong>
+                            <span>8GB RAM, 4 cores, 100GB SSD</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Estación de Trabajo:</strong>
+                            <span>16GB RAM, 8 cores, SSD</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Dispositivos Cliente:</strong>
+                            <span>Navegadores modernos, 4GB RAM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="environment-card">
+                    <h4><i class="fas fa-laptop-code me-2"></i>Software</h4>
+                    <div class="specs-list">
+                        <div class="spec-item">
+                            <strong>Sistema Operativo:</strong>
+                            <span>Windows 10/11, Linux, macOS</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Backend:</strong>
+                            <span>Java 17, Spring Boot 3.x, MySQL 8.0</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Frontend:</strong>
+                            <span>React 18, Node.js 18+, Vite</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Herramientas:</strong>
+                            <span>IntelliJ IDEA, VS Code, Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Metodología y Cronograma -->
+<section id="metodologia" class="section">
+    <div class="container">
+        <h2 class="section-title">6. Metodología y Planificación</h2>
+
+        <div class="methodology-content">
+            <h4>Metodología Ágil - Scrum</h4>
+            <p>Desarrollo iterativo e incremental con sprints de 2 semanas</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Sprint 1</div>
+                    <div class="timeline-content">
+                        <h6>Pruebas Unitarias Backend</h6>
+                        <p>Configuración JUnit, pruebas servicios libro</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Sprint 2</div>
+                    <div class="timeline-content">
+                        <h6>Pruebas Integración API</h6>
+                        <p>Testing endpoints REST con Postman</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Sprint 3</div>
+                    <div class="timeline-content">
+                        <h6>Pruebas Frontend</h6>
+                        <p>Testing componentes React con Jest</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Sprint 4</div>
+                    <div class="timeline-content">
+                        <h6>Pruebas Sistema y Aceptación</h6>
+                        <p>Validación final con usuarios</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Artefactos -->
+<section id="artefactos" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">7. Artefactos e Instrumentos de Registro</h2>
+
+        <div class="artifacts-grid">
+            <div class="artifact-card">
+                <div class="artifact-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h5>Casos de Prueba</h5>
+                <p>Plantillas estandarizadas para documentar escenarios</p>
+                <small>Formato: Excel/Google Sheets</small>
+            </div>
+
+            <div class="artifact-card">
+                <div class="artifact-icon">
+                    <i class="fas fa-bug"></i>
+                </div>
+                <h5>Reporte de Bugs</h5>
+                <p>Formato unificado para reportar incidencias</p>
+                <small>Herramienta: Jira/Trello</small>
+            </div>
+
+            <div class="artifact-card">
+                <div class="artifact-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h5>Métricas de Calidad</h5>
+                <p>Dashboard con indicadores de progreso</p>
+                <small>Plataforma: Grafana</small>
+            </div>
+
+            <div class="artifact-card">
+                <div class="artifact-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h5>Checklists</h5>
+                <p>Listas de verificación para cada fase</p>
+                <small>Automatizado: GitHub Actions</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Herramientas -->
+<section id="herramientas" class="section">
+    <div class="container">
+        <h2 class="section-title">8. Herramientas para Implementar Pruebas</h2>
+
+        <div class="tools-table">
+            <div class="tool-category">
+                <h5>Pruebas Unitarias</h5>
+                <div class="tool-list">
+                    <span class="tool-badge">JUnit 5</span>
+                    <span class="tool-badge">Mockito</span>
+                    <span class="tool-badge">Jest</span>
+                    <span class="tool-badge">React Testing Library</span>
+                </div>
+            </div>
+
+            <div class="tool-category">
+                <h5>Pruebas API</h5>
+                <div class="tool-list">
+                    <span class="tool-badge">Postman</span>
+                    <span class="tool-badge">RestAssured</span>
+                    <span class="tool-badge">Swagger</span>
+                </div>
+            </div>
+
+            <div class="tool-category">
+                <h5>Pruebas UI</h5>
+                <div class="tool-list">
+                    <span class="tool-badge">Selenium</span>
+                    <span class="tool-badge">Cypress</span>
+                    <span class="tool-badge">Playwright</span>
+                </div>
+            </div>
+
+            <div class="tool-category">
+                <h5>Performance</h5>
+                <div class="tool-list">
+                    <span class="tool-badge">JMeter</span>
+                    <span class="tool-badge">Gatling</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Riesgos y Contingencias -->
+<section id="riesgos" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">9. Identificación de Riesgos y Contingencias</h2>
+
+        <div class="risks-table">
+            <div class="risk-item">
+                <div class="risk-header">
+                    <span class="risk-level high">Alto</span>
+                    <h5>Cambios en Requerimientos</h5>
+                </div>
+                <p><strong>Impacto:</strong> Retraso en cronograma</p>
+                <p><strong>Contingencia:</strong> Reuniones semanales con stakeholders</p>
+            </div>
+
+            <div class="risk-item">
+                <div class="risk-header">
+                    <span class="risk-level medium">Medio</span>
+                    <h5>Problemas de Integración</h5>
+                </div>
+                <p><strong>Impacto:</strong> Funcionalidades incompletas</p>
+                <p><strong>Contingencia:</strong> Pruebas de integración continuas</p>
+            </div>
+
+            <div class="risk-item">
+                <div class="risk-header">
+                    <span class="risk-level low">Bajo</span>
+                    <h5>Bajo Rendimiento</h5>
+                </div>
+                <p><strong>Impacto:</strong> Mala experiencia de usuario</p>
+                <p><strong>Contingencia:</strong> Optimización y caching</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Conclusiones -->
+<section id="conclusiones" class="section">
+    <div class="container">
+        <h2 class="section-title">10. Conclusiones</h2>
+
+        <div class="conclusions-content">
+            <div class="conclusion-card">
+                <h4><i class="fas fa-check-circle text-success me-2"></i>Resumen Ejecutivo</h4>
+                <p>El plan de pruebas presentado garantiza la calidad del Sistema de Gestión Bibliotecaria mediante una estrategia estructurada que cubre todos los aspectos funcionales y no funcionales. Las pruebas se realizarán de manera iterativa durante el desarrollo para identificar y corregir problemas tempranamente.</p>
+            </div>
+
+            <div class="conclusion-card">
+                <h4><i class="fas fa-lightbulb text-warning me-2"></i>Recomendaciones</h4>
+                <ul>
+                    <li>Implementar pruebas automatizadas en pipeline CI/CD</li>
+                    <li>Realizar pruebas de seguridad adicionales</li>
+                    <li>Documentar lecciones aprendidas</li>
+                    <li>Establecer métricas de calidad continuas</li>
+                </ul>
+            </div>
+
+            <div class="conclusion-card">
+                <h4><i class="fas fa-road text-primary me-2"></i>Próximos Pasos</h4>
+                <ol>
+                    <li>Configurar entorno de pruebas</li>
+                    <li>Ejecutar pruebas unitarias</li>
+                    <li>Realizar pruebas de integración</li>
+                    <li>Validar con usuarios finales</li>
+                    <li>Generar reporte final</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <p>&copy; 2025 Plan de Pruebas - Sistema Biblioteca. Todos los derechos reservados.</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <p>Documento GFPI-F-135 V01</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Función para el botón "Comenzar Lectura"
+    document.getElementById('comenzarLectura').addEventListener('click', function() {
+        // Desplazarse suavemente a la sección de introducción
+        document.getElementById('introduccion').scrollIntoView({
+            behavior: 'smooth'
+        });
+
+        // Opcional: Agregar una animación o feedback visual
+        this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Redirigiendo...';
+        setTimeout(() => {
+            this.innerHTML = '<i class="fas fa-book-open me-2"></i>Comenzar Lectura';
+        }, 1000);
+    });
+
+    // Función para simular la descarga del PDF
+    function descargarPDF() {
+        alert('La funcionalidad de descarga de PDF estará disponible próximamente. Por ahora, puedes imprimir la página usando Ctrl+P.');
+        // En una implementación real, aquí iría el enlace al PDF real
+        // window.location.href = 'docs/plan-pruebas-completo.pdf';
+    }
+
+    // Smooth scrolling para todos los enlaces de navegación
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Efecto de navbar al hacer scroll
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 100) {
+            navbar.style.backgroundColor = 'rgba(44, 62, 80, 0.95)';
+            navbar.style.backdropFilter = 'blur(10px)';
+        } else {
+            navbar.style.backgroundColor = 'var(--primary-color)';
+            navbar.style.backdropFilter = 'none';
+        }
+    });
+</script>
+</body>
+</html>
